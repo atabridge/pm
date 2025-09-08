@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATA Holding Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .slide-navigation {
+            width: 200px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .slide-nav-item {
+            padding: 10px;
+            margin: 5px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .slide-nav-item:hover, .slide-nav-item.active {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        .slide-viewer {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            max-width: 900px;
+            height: 600px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            padding: 60px;
+            display: none;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .slide.active {
+            display: block;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .slide h2 {
+            color: #34495e;
+            font-size: 2em;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #FF7A00;
+            padding-bottom: 10px;
+        }
+
+        .slide ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .slide li {
+            margin: 15px 0;
+            padding: 12px 20px;
+            background: linear-gradient(90deg, #f8f9fa 0%, #e9ecef 100%);
+            border-left: 4px solid #FF7A00;
+            border-radius: 5px;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+        }
+
+        .slide li:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .slide strong {
+            color: #e74c3c;
+            font-weight: 700;
+        }
+
+        .controls {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .control-btn {
+            padding: 10px 20px;
+            background: #FF7A00;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background: #e66900;
+            transform: scale(1.05);
+        }
+
+        .control-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .slide-counter {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .title-slide {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .title-slide h1 {
+            color: white;
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .logo-container {
+            width: 150px;
+            height: 150px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .highlight-box {
+            background: linear-gradient(90deg, #FF7A00 0%, #ff9500 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .country-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .country-tag {
+            background: #FF7A00;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .corner-logo {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 8px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 5px;
+        }
+
+        .corner-logo.show {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="slide-navigation">
+            <div class="slide-nav-item active" onclick="goToSlide(0)">Title Slide</div>
+            <div class="slide-nav-item" onclick="goToSlide(1)">ATA Holding Overview</div>
+            <div class="slide-nav-item" onclick="goToSlide(2)">Unmatched Scale</div>
+            <div class="slide-nav-item" onclick="goToSlide(3)">Proven Expertise</div>
+            <div class="slide-nav-item" onclick="goToSlide(4)">Robust Infrastructure</div>
+            <div class="slide-nav-item" onclick="goToSlide(5)">Deep Market Understanding</div>
+            <div class="slide-nav-item" onclick="goToSlide(6)">Financial Strength</div>
+            <div class="slide-nav-item" onclick="goToSlide(7)">Strategic China Experience</div>
+            <div class="slide-nav-item" onclick="goToSlide(8)">Pop Mart Turkey Proposal</div>
+            <div class="slide-nav-item" onclick="goToSlide(9)">Next Steps</div>
+        </div>
+
+        <div class="slide-viewer">
+            <div class="slide-counter">
+                <span id="current-slide">1</span> / <span id="total-slides">10</span>
+            </div>
+
+            <!-- Corner Logo -->
+            <div class="corner-logo" id="corner-logo">
+                <svg viewBox="0 0 200 200" width="40" height="40">
+                    <circle cx="100" cy="100" r="85" fill="#FF7A00"/>
+                    <path d="M100 35 L135 115 L65 115 Z" fill="white"/>
+                    <path d="M100 45 L125 110 L75 110" fill="none" stroke="white" stroke-width="2"/>
+                    <path d="M100 55 L115 105 L85 105" fill="none" stroke="white" stroke-width="2"/>
+                    <path d="M100 65 L105 100 L95 100" fill="none" stroke="white" stroke-width="1.5"/>
+                </svg>
+            </div>
+
+            <!-- Slide 1: Title -->
+            <div class="slide title-slide active">
+                <div class="logo-container">
+                    <svg viewBox="0 0 200 200" width="130" height="130">
+                        <circle cx="100" cy="100" r="85" fill="#FF7A00"/>
+                        <path d="M100 35 L135 115 L65 115 Z" fill="white"/>
+                        <path d="M100 45 L125 110 L75 110" fill="none" stroke="white" stroke-width="3"/>
+                        <path d="M100 55 L115 105 L85 105" fill="none" stroke="white" stroke-width="2.5"/>
+                        <path d="M100 65 L105 100 L95 100" fill="none" stroke="white" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h1>ATA Holding</h1>
+                <div class="subtitle">Pop Mart Turkey Partnership Proposal</div>
+                <div class="highlight-box">Strategic Retail Partnership for Market Expansion</div>
+            </div>
+
+            <!-- Slide 2: ATA Holding Overview -->
+            <div class="slide">
+                <h2>ATA Holding Overview</h2>
+                <ul>
+                    <li>🏆 Ranked among <strong>Turkey's top corporations</strong></li>
+                    <li>📅 Over <strong>55 years of history & trust</strong></li>
+                    <li>🌍 International presence across multiple markets:</li>
+                </ul>
+                <div class="country-list">
+                    <div class="country-tag">🇬🇪 Georgia</div>
+                    <div class="country-tag">🇲🇰 Macedonia</div>
+                    <div class="country-tag">🇨🇾 Cyprus</div>
+                    <div class="country-tag">🇧🇦 Bosnia</div>
+                    <div class="country-tag">🇷🇸 Serbia</div>
+                    <div class="country-tag">🇨🇳 China</div>
+                </div>
+                <ul>
+                    <li>🏢 Dedicated offices in <strong>Shanghai & Beijing</strong> for China operations support</li>
+                </ul>
+            </div>
+
+            <!-- Slide 3: Unmatched Scale -->
+            <div class="slide">
+                <h2>Unmatched Scale</h2>
+                <ul>
+                    <li>🏬 Extensive <strong>physical retail network</strong> across Turkey</li>
+                    <li>💻 Strong <strong>digital & e-commerce platforms</strong></li>
+                    <li>👥 <strong>Thousands of daily consumer interactions</strong></li>
+                    <li>📈 Proven ability to <strong>scale global retail brands</strong></li>
+                </ul>
+                <div class="highlight-box">
+                    Market-Leading Infrastructure Ready for Rapid Expansion
+                </div>
+            </div>
+
+            <!-- Slide 4: Proven Expertise -->
+            <div class="slide">
+                <h2>Proven Expertise</h2>
+                <ul>
+                    <li>🌟 Track record with <strong>leading international brands</strong></li>
+                    <li>🎯 Success across diverse retail segments:</li>
+                </ul>
+                <div class="country-list">
+                    <div class="country-tag">🍽️ F&B</div>
+                    <div class="country-tag">👕 Fashion</div>
+                    <div class="country-tag">🎭 Entertainment</div>
+                    <div class="country-tag">🏠 Lifestyle</div>
+                </div>
+                <ul>
+                    <li>📊 Established <strong>CRM & loyalty programs</strong> increasing consumer engagement</li>
+                </ul>
+            </div>
+
+            <!-- Slide 5: Robust Infrastructure -->
+            <div class="slide">
+                <h2>Robust Infrastructure</h2>
+                <ul>
+                    <li>🚚 Comprehensive <strong>logistics, warehousing, and delivery capabilities</strong></li>
+                    <li>🗺️ <strong>Nationwide distribution network</strong></li>
+                    <li>📈 Deep knowledge of <strong>mall foot traffic, rentals, and operational costs</strong></li>
+                    <li>🤝 Strategic synergy with <strong>TAB Gıda</strong> for operations & logistics</li>
+                </ul>
+                <div class="highlight-box">
+                    End-to-End Supply Chain Excellence
+                </div>
+            </div>
+
+            <!-- Slide 6: Deep Market Understanding -->
+            <div class="slide">
+                <h2>Deep Market Understanding</h2>
+                <ul>
+                    <li>🎯 Unique insights into <strong>Turkish consumer behavior & trends</strong></li>
+                    <li>📊 Experience in analyzing retail <strong>footfall & purchase patterns</strong></li>
+                    <li>🏢 Strong <strong>mall relationships</strong> with:</li>
+                </ul>
+                <div class="country-list">
+                    <div class="country-tag">🏗️ Landlords</div>
+                    <div class="country-tag">🏘️ Property Developers</div>
+                    <div class="country-tag">💰 Rental Negotiations</div>
+                </div>
+            </div>
+
+            <!-- Slide 7: Financial Strength -->
+            <div class="slide">
+                <h2>Financial Strength</h2>
+                <ul>
+                    <li>💪 A <strong>large and stable group</strong> with strong capital resources</li>
+                    <li>🤝 <strong>Reliable financial partner</strong> for long-term expansion</li>
+                    <li>🚀 Ability to <strong>support Pop Mart's rapid rollout</strong> in multiple locations</li>
+                </ul>
+                <div class="highlight-box">
+                    Solid Foundation for Sustainable Growth Partnership
+                </div>
+            </div>
+
+            <!-- Slide 8: Strategic China Experience -->
+            <div class="slide">
+                <h2>Strategic China Experience</h2>
+                <ul>
+                    <li>📅 <strong>15+ years</strong> of China market experience</li>
+                    <li>🏢 Offices in <strong>Shanghai & Beijing</strong> for direct coordination</li>
+                    <li>🌉 Cultural & operational <strong>bridge between China and Turkey</strong></li>
+                    <li>🌐 Existing <strong>cross-border retail projects</strong></li>
+                </ul>
+                <div class="highlight-box">
+                    Perfect Cultural & Operational Bridge for Pop Mart's Success
+                </div>
+            </div>
+
+            <!-- Slide 9: Pop Mart Turkey Rollout Proposal -->
+            <div class="slide">
+                <h2>Pop Mart Turkey Rollout Proposal</h2>
+                <ul>
+                    <li>🏪 <strong>Joint retail store rollout</strong> in shopping malls</li>
+                    <li>⚙️ <strong>Operations & logistics</strong> managed by TAB Gıda</li>
+                    <li>📱 <strong>CRM and loyalty program integration</strong> to enhance customer lifetime value</li>
+                    <li>🔄 <strong>Shared footfall & brand synergy</strong> with ATA Holding's retail ecosystem</li>
+                </ul>
+                <div class="highlight-box">
+                    Complete Turnkey Solution for Market Entry
+                </div>
+            </div>
+
+            <!-- Slide 10: Next Steps -->
+            <div class="slide">
+                <h2>Next Steps</h2>
+                <ul>
+                    <li>📅 Alignment on <strong>launch timeline & first locations</strong></li>
+                    <li>📢 Joint <strong>marketing & PR strategy</strong></li>
+                    <li>⚖️ Setup of <strong>legal & operational framework</strong></li>
+                    <li>🚀 Kick-off <strong>pilot Pop Mart stores</strong> in major shopping malls</li>
+                </ul>
+                <div class="highlight-box">
+                    Ready to Launch Strategic Partnership
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="control-btn" id="prev-btn" onclick="previousSlide()" disabled>◀ Previous</button>
+                <button class="control-btn" id="next-btn" onclick="nextSlide()">Next ▶</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 10;
+        const slides = document.querySelectorAll('.slide');
+        const navItems = document.querySelectorAll('.slide-nav-item');
+        
+        function updateSlideCounter() {
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+        }
+
+        function showSlide(slideNumber) {
+            // Hide all slides
+            slides.forEach(slide => slide.classList.remove('active'));
+            navItems.forEach(item => item.classList.remove('active'));
+            
+            // Show current slide
+            slides[slideNumber].classList.add('active');
+            navItems[slideNumber].classList.add('active');
+            
+            // Show/hide corner logo
+            const cornerLogo = document.getElementById('corner-logo');
+            if (slideNumber === 0) {
+                cornerLogo.classList.remove('show');
+            } else {
+                cornerLogo.classList.add('show');
+            }
+            
+            // Update controls
+            document.getElementById('prev-btn').disabled = slideNumber === 0;
+            document.getElementById('next-btn').disabled = slideNumber === totalSlides - 1;
+            
+            updateSlideCounter();
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+
+        function previousSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+
+        function goToSlide(slideNumber) {
+            currentSlide = slideNumber;
+            showSlide(currentSlide);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight' || event.key === ' ') {
+                event.preventDefault();
+                nextSlide();
+            } else if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                previousSlide();
+            }
+        });
+
+        // Initialize
+        document.getElementById('total-slides').textContent = totalSlides;
+        showSlide(0);
+    </script>
+</body>
+</html>
